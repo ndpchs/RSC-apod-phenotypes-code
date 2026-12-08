@@ -17,6 +17,7 @@ class Codelist:
         "title",
         "phenotypes_used_in",
         "brief_description",
+        "notes",
         "tags",
         "logical_definition",
         "logical_definition_version",
@@ -52,6 +53,14 @@ class Codelist:
         self.brief_description = parse_description_for_brief_description(
             description=codelist_raw_description
         )
+
+        self.notes = parse_description_for_section(
+            description=codelist_raw_description, header_text="Notes"
+        ).strip()
+
+        if self.notes:
+            print(f"NOTES:{self.id}:{self.notes}")
+
 
         # tag_data = parse_description_for_section(
         #     description=codelist_raw_description, header_text="Tags"

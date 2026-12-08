@@ -68,8 +68,8 @@ class Phenotype:
             if tag not in PHENOTYPE_TAGS:
                 print(f"Unknown tag '{tag}' in phenotype {self.id}")
                 sys.exit()
-        if self.tags:
-            print(f"TAGS:{self.id}:{self.tags}")
+        # if self.tags:
+        #     print(f"TAGS:{self.id}:{self.tags}")
 
         self.description_fullpath=PHENOTYPES_OUTPUT_DESCRIPTIONS_DIR + f"{self.id}.html"
 

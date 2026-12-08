@@ -18,6 +18,20 @@
         <h1 class="mb-4">Codelist Index</h1>
         <div class="d-flex align-items-center gap-2 mb-3">
             <div class="flex-grow-1"></div>
+            <div class="dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="columnToggleBtn" data-bs-toggle="dropdown" aria-expanded="false">
+                    Show/Hide Columns
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="columnToggleBtn" id="columnToggleMenu">
+                    <li><label class="dropdown-item"><input type="checkbox" class="column-toggle" value="0" checked> ID</label></li>
+                    <li><label class="dropdown-item"><input type="checkbox" class="column-toggle" value="1" checked> Title</label></li>
+                    <li><label class="dropdown-item"><input type="checkbox" class="column-toggle" value="2" checked> Brief Description</label></li>
+                    <li><label class="dropdown-item"><input type="checkbox" class="column-toggle" value="3" checked> Tags</label></li>
+                    <li><label class="dropdown-item"><input type="checkbox" class="column-toggle" value="4" checked> Phenotypes Used In</label></li>
+                    <li><label class="dropdown-item"><input type="checkbox" class="column-toggle" value="5" checked> Download Expansion</label></li>
+                    <li><label class="dropdown-item"><input type="checkbox" class="column-toggle" value="6"> Notes (unformatted)</label></li>
+                </ul>
+            </div>
             <a href="{{ rel_path_to_help_codelists }}" target="_blank" class="btn btn-sm btn-outline-secondary ms-2">Codelists Help</a>
         </div>
         <div class="mb-3">
@@ -42,6 +56,7 @@
                     <th>Tags</th>
                     <th>Phenotypes Used In</th>
                     <th>Download Expansion</th>
+                    <th>Notes</th>
                 </tr>
             </thead>
             <tbody>
@@ -54,6 +69,7 @@
                     <td>{{ c.tags | join(', ') }}</td>
                     <td>{{ phenotype_hyperlinks[c.id] | safe }}</td>
                     <td>{{ codelist_download_hyperlinks[c.id] | safe }}</td>
+                    <td>{{ c.notes }}</td>
                 </tr>
                 {%- endfor %}
             </tbody>
@@ -96,10 +112,12 @@
                     { orderSequence: ['asc', 'desc'] },
                     { orderSequence: ['asc', 'desc'] },
                     null,
+                    null,
                     null
                 ],
                 columnDefs: [
-                    { targets: [4, 5], orderable: false }
+                    { targets: [4, 5], orderable: false },
+                    { targets: [6], visible: false }
                 ]
             });
 
@@ -108,6 +126,13 @@
                     return $(this).val();
                 }).get();
                 dataTable.draw();
+            });
+
+            // Column visibility toggle
+            $('.column-toggle').on('change', function() {
+                const columnIndex = parseInt($(this).val());
+                const column = dataTable.column(columnIndex);
+                column.visible(!column.visible());
             });
         });
     </script>
