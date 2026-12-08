@@ -67,6 +67,26 @@
     <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
     <script>
         $(document).ready(function () {
+            var selectedTags = [];
+
+            $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                if (settings.nTable.id !== 'codelists-table') {
+                    return true;
+                }
+
+                var api = new $.fn.dataTable.Api(settings);
+                var rowNode = api.row(dataIndex).node();
+                var rowTags = rowNode.getAttribute('data-tags') ? rowNode.getAttribute('data-tags').split(',') : [];
+
+                // Check tag filter
+                if (selectedTags.length > 0) {
+                    const hasMatchingTag = selectedTags.some(tag => rowTags.includes(tag));
+                    if (!hasMatchingTag) return false;
+                }
+
+                return true;
+            });
+
             const dataTable = $('#codelists-table').DataTable({
                 pageLength: 50,
                 order: [[0, 'asc']],
@@ -83,24 +103,10 @@
                 ]
             });
 
-            // Tag filtering
             $('.tag-checkbox').on('change', function() {
-                const selectedTags = $('.tag-checkbox:checked').map(function() {
+                selectedTags = $('.tag-checkbox:checked').map(function() {
                     return $(this).val();
                 }).get();
-
-                dataTable.rows().every(function() {
-                    const $row = $(this.node());
-                    const rowTags = $row.data('tags') ? $row.data('tags').split(',') : [];
-                    
-                    if (selectedTags.length === 0) {
-                        $row.show();
-                    } else {
-                        const hasMatchingTag = selectedTags.some(tag => rowTags.includes(tag));
-                        $row.toggle(hasMatchingTag);
-                    }
-                });
-
                 dataTable.draw();
             });
         });
