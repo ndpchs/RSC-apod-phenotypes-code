@@ -65,6 +65,21 @@
                         <div class="card">
                             <div class="card-body">
                                 {{ rendered_description_html | safe }}
+                                <h2>Occurrence in Phenotypes</h2>
+                                {%- if phenotype_hyperlinks | length == 1 %}
+                                <p>This codelist is used in the phenotype:</p>
+                                {%- elif phenotype_hyperlinks | length > 1 %}
+                                <p>This codelist is used in {{ phenotype_hyperlinks | length }} phenotypes:</p>
+                                {%- endif %}
+                                {%- if phenotype_hyperlinks %}
+                                <ul style="list-style-type: none; padding-left: 0;">
+                                    {%- for hyperlink in phenotype_hyperlinks %}
+                                    <li>{{ hyperlink | safe }}</li>
+                                    {%- endfor %}
+                                </ul>
+                                {%- else %}
+                                <p class="text-muted">Not used in any phenotypes</p>
+                                {%- endif %}
                                 <h2>Version information</h1>
                                 <p>Logical definition version: {{ codelist.logical_definition_version }} </p>
                                 <p>Expanded using SNOMED CT UK Clinical and Drug Edition, Release {{ snomed_release_identifier }} 

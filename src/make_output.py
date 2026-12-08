@@ -482,7 +482,7 @@ def create_phenotype_output_description_files(phenotypes=None, codelists=None):
             ofh.write(rendered_template)
 
 
-def create_codelist_output_combo_files(codelists=None, snomed_release_identifier=None):
+def create_codelist_output_combo_files(codelists=None, phenotypes=None, snomed_release_identifier=None):
     jinja_environment = Environment(loader=FileSystemLoader("templates/"))
     template = jinja_environment.get_template("codelist_combo.html")
 
@@ -513,6 +513,18 @@ def create_codelist_output_combo_files(codelists=None, snomed_release_identifier
         )
         rel_path_to_rsc_image = get_rel_path_to_shared_image(RSC_IMAGE_FILENAME, here)
         rel_path_to_shared_css = get_rel_path_to_shared_css(here)
+
+        # Build phenotype hyperlinks for codelists used in
+        phenotype_hyperlinks = []
+        for p_id in c.phenotypes_used_in:
+            if p_id in phenotypes:
+                rel_path_to_phenotype_description = os.path.relpath(
+                    phenotypes[p_id].description_fullpath,
+                    here,
+                )
+                hyperlink = f"<a href='{rel_path_to_phenotype_description}'>{p_id} [{phenotypes[p_id].title}]</a>"
+                hyperlink = re.sub(r"\.md", ".html", hyperlink)
+                phenotype_hyperlinks.append(hyperlink)
 
         modified_description = []
         for line in c.raw_description:
@@ -572,6 +584,7 @@ def create_codelist_output_combo_files(codelists=None, snomed_release_identifier
             rel_path_to_shared_css=rel_path_to_shared_css,
             codelist=c,
             rendered_description_html=rendered_description_html,
+            phenotype_hyperlinks=phenotype_hyperlinks,
             includes_just_concept_sorted=includes_just_concept_sorted,
             includes_plus_descs_sorted=includes_plus_descs_sorted,
             excludes_just_concept_sorted=excludes_just_concept_sorted,
