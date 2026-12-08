@@ -100,11 +100,11 @@ def parse_description_for_flavour(description=None):
 
 
 def parse_description_for_section(description=None, header_text=None):
-    # look for text following "## data visualisation flavour" (case insensitive) line, and before next "## ...." line found
+    # look for text following header_text (case insensitive) line, and before next "## ...." line found
     in_section = False
     section_text = "no-section-found"
     for line in description:
-        if re.search(rf"^##[ ]+{header_text}", line.lower()):
+        if re.search(rf"^##[ ]+{header_text.lower()}", line.lower()):
             in_section = True
             continue
         if in_section and line[:3] == "## ":
@@ -116,6 +116,8 @@ def parse_description_for_section(description=None, header_text=None):
             # section_text += " " + line.strip()
             section_text += " " + line
     # section_text = section_text.strip()
+    if section_text=="no-section-found":
+        section_text=""
     return section_text
 
 

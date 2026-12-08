@@ -1,8 +1,9 @@
-import re
+import re, sys
 
 from read_and_parse import (
     parse_description_for_title,
     parse_description_for_brief_description,
+    parse_description_for_section,
 )
 
 from config_locations_etc import *
@@ -16,6 +17,7 @@ class Codelist:
         "title",
         "phenotypes_used_in",
         "brief_description",
+        "tags",
         "logical_definition",
         "logical_definition_version",
         "expansion",
@@ -43,12 +45,26 @@ class Codelist:
         self.description_fullpath = (
             CODELISTS_OUTPUT_DESCRIPTIONS_DIR + f"{self.id}.html"
         )
-        
+
         self.title = parse_description_for_title(description=codelist_raw_description)
 
         self.brief_description = parse_description_for_brief_description(
             description=codelist_raw_description
         )
+
+        tag_data = parse_description_for_section(
+            description=codelist_raw_description, header_text="Tags"
+        )
+        tag_data = re.sub(r",", " ", tag_data)
+
+        self.tags = tag_data.split()
+
+        for tag in self.tags:
+            if tag not in CODELIST_TAGS:
+                print(f"Unknown tag '{tag}' in codelists {self.id}")
+                sys.exit()
+        if self.tags:
+            print(f"TAGS:{self.id}:{self.tags}")
 
     def __repr__(self):
         repr_strings = []

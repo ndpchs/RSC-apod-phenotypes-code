@@ -30,3 +30,6 @@ CODELISTS_OUTPUT_FOR_DOWNLOAD_DIR = OUTPUT_STAGING_ROOT_DIR + "codelists_for_dow
 
 DATA_FOR_POWER_BI_DIR = os.environ["DATA_FOR_POWER_BI_DIR"]+"/"
 DATA_EXTRACTION_FILES_DIR = os.environ["DATA_EXTRACTION_FILES_DIR"]+"/"
+
+CODELIST_TAGS = ["ARI","acute","chronic","dem","meds"]
+PHENOTYPE_TAGS = ["ARI","acute","chronic","dem","meds"]
