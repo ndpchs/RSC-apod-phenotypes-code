@@ -20,12 +20,26 @@
             <div class="flex-grow-1"></div>
             <a href="{{ rel_path_to_help_codelists }}" target="_blank" class="btn btn-sm btn-outline-secondary ms-2">Codelists Help</a>
         </div>
+        <div class="mb-3">
+            <label for="tag-filter" class="form-label"><strong>Filter by Tags:</strong></label>
+            <div id="tag-filter" class="d-flex flex-wrap gap-2">
+                {%- for tag in phenotype_tags %}
+                <div class="form-check">
+                    <input class="form-check-input tag-checkbox" type="checkbox" id="tag-{{ tag }}" value="{{ tag }}">
+                    <label class="form-check-label" for="tag-{{ tag }}">
+                        {{ tag }}
+                    </label>
+                </div>
+                {%- endfor %}
+            </div>
+        </div>
         <table id="codelists-table" class="table table-striped table-bordered">
             <thead>
                 <tr>
                     <th>ID</th>
                     <th>Title</th>
                     <th>Brief Description</th>
+                    <th>Tags</th>
                     <th>Phenotypes Used In</th>
                     <th>Download Expansion</th>
                 </tr>
@@ -33,10 +47,11 @@
             <tbody>
                 {%- for c_id in c_ids_sorted %}
                 {%- set c = codelists[c_id] %}
-                <tr>
+                <tr data-tags="{{ c.tags | join(',') }}">
                     <td data-order={{ c.id_for_sorting }}> {{ codelist_hyperlinks[c.id] | safe }}</td>
                     <td>{{ c.title }}</td>
                     <td>{{ c.brief_description }}</td>
+                    <td>{{ c.tags | join(', ') }}</td>
                     <td>{{ phenotype_hyperlinks[c.id] | safe }}</td>
                     <td>{{ codelist_download_hyperlinks[c.id] | safe }}</td>
                 </tr>
@@ -52,10 +67,11 @@
     <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
     <script>
         $(document).ready(function () {
-            $('#codelists-table').DataTable({
+            const dataTable = $('#codelists-table').DataTable({
                 pageLength: 50,
                 order: [[0, 'asc']],
                 columns: [
+                    { orderSequence: ['asc', 'desc'] },
                     { orderSequence: ['asc', 'desc'] },
                     { orderSequence: ['asc', 'desc'] },
                     { orderSequence: ['asc', 'desc'] },
@@ -63,8 +79,29 @@
                     null
                 ],
                 columnDefs: [
-                    { targets: [3, 4], orderable: false }
+                    { targets: [4, 5], orderable: false }
                 ]
+            });
+
+            // Tag filtering
+            $('.tag-checkbox').on('change', function() {
+                const selectedTags = $('.tag-checkbox:checked').map(function() {
+                    return $(this).val();
+                }).get();
+
+                dataTable.rows().every(function() {
+                    const $row = $(this.node());
+                    const rowTags = $row.data('tags') ? $row.data('tags').split(',') : [];
+                    
+                    if (selectedTags.length === 0) {
+                        $row.show();
+                    } else {
+                        const hasMatchingTag = selectedTags.some(tag => rowTags.includes(tag));
+                        $row.toggle(hasMatchingTag);
+                    }
+                });
+
+                dataTable.draw();
             });
         });
     </script>

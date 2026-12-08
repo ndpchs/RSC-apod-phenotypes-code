@@ -32,6 +32,7 @@ class Codelist:
         self.raw_description = codelist_raw_description
         self.title = ""
         self.brief_description = ""
+        self.tags=[]
         self.phenotypes_used_in = []
         self.expansion = []
         self.logical_definition = {
@@ -52,19 +53,19 @@ class Codelist:
             description=codelist_raw_description
         )
 
-        tag_data = parse_description_for_section(
-            description=codelist_raw_description, header_text="Tags"
-        )
-        tag_data = re.sub(r",", " ", tag_data)
+        # tag_data = parse_description_for_section(
+        #     description=codelist_raw_description, header_text="Tags"
+        # )
+        # tag_data = re.sub(r",", " ", tag_data)
 
-        self.tags = tag_data.split()
+        # self.tags = tag_data.split()
 
-        for tag in self.tags:
-            if tag not in CODELIST_TAGS:
-                print(f"Unknown tag '{tag}' in codelists {self.id}")
-                sys.exit()
-        if self.tags:
-            print(f"TAGS:{self.id}:{self.tags}")
+        # for tag in self.tags:
+        #     if tag not in CODELIST_TAGS:
+        #         print(f"Unknown tag '{tag}' in codelist {self.id}")
+        #         sys.exit()
+        # if self.tags:
+        #     print(f"TAGS:{self.id}:{self.tags}")
 
     def __repr__(self):
         repr_strings = []

@@ -80,10 +80,16 @@ for codelist_id in codelists_to_publish:
 
 
 # Scan all Phenotype objects' codelists_mentioned attributes and set the phenotypes_used_in attributes of Codelist objects
+# also accumulate the tags from phenotypes that codelist used in
 for p_id, p in phenotypes.items():
     for codelist_id in p.codelists_mentioned:
         codelists[codelist_id].phenotypes_used_in.append(p_id)
+        codelists[codelist_id].tags+=p.tags
 
+# Make codelists tags lists unique and sorted
+for codelist in codelists.values():
+    codelist.tags=sorted(set(codelist.tags))
+    
 # Set the "expansion" attributes of all Codelist objects
 read_and_set_expansions(codelists=codelists)
 

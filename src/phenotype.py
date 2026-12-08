@@ -2,6 +2,7 @@ import re
 
 from read_and_parse import (
     parse_description_for_title,
+    parse_description_for_section,
     parse_description_for_brief_description,
     parse_description_for_flavour,
     parse_text_for_codelist_usage,
@@ -18,6 +19,7 @@ class Phenotype:
         "raw_description",
         "title",
         "brief_description",
+        "tags",
         "codelists_mentioned",
         "templates_mentioned",
         "is_template",
@@ -55,6 +57,19 @@ class Phenotype:
             phenotype_description=phenotype_raw_description
         )
 
+        tag_data = parse_description_for_section(
+            description=phenotype_raw_description, header_text="Tags"
+        )
+        tag_data = re.sub(r",", " ", tag_data)
+
+        self.tags = tag_data.split()
+
+        for tag in self.tags:
+            if tag not in PHENOTYPE_TAGS:
+                print(f"Unknown tag '{tag}' in phenotype {self.id}")
+                sys.exit()
+        if self.tags:
+            print(f"TAGS:{self.id}:{self.tags}")
 
         self.description_fullpath=PHENOTYPES_OUTPUT_DESCRIPTIONS_DIR + f"{self.id}.html"
 
