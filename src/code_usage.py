@@ -29,14 +29,19 @@ def calculate_codelist_code_usage(codelists=None, counts=None):
         for expansion_item in codelist.expansion:
             concept_id = expansion_item["concept_id"]
             count = counts.get(concept_id, 0)
-            if total_count != 0:
-                usage_pc = (100.0 * count) / total_count
+            
+            # EMIS concepts have no usage data, set to -1 (will display as N/A)
+            if expansion_item.get("active_status") == "NULL":
+                expansion_item["usage_pc"] = -1
             else:
-                print(f"Total counts = 0 for codelist {codelist_id}")
-                usage_pc = 0
-            expansion_item["usage_pc"] = Decimal(str(usage_pc)).quantize(
-                Decimal("0.01")
-            )
+                if total_count != 0:
+                    usage_pc = (100.0 * count) / total_count
+                else:
+                    print(f"Total counts = 0 for codelist {codelist_id}")
+                    usage_pc = 0
+                expansion_item["usage_pc"] = Decimal(str(usage_pc)).quantize(
+                    Decimal("0.01")
+                )
             # usage_pc_by_codelist_dict[codelist_id][concept_id] = Decimal(
             #     str(usage_pc)
             # ).quantize(Decimal("0.01"))

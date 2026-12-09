@@ -100,8 +100,8 @@ counts = read_snomed_usage_files()
 usage_pc_by_codelist_dict = calculate_codelist_code_usage(
     codelists=codelists, counts=counts
 )
-for codelist_id, codelist in codelists.items():
-    print(codelist.expansion)
+# for codelist_id, codelist in codelists.items():
+    # print(codelist.expansion)
 # print(list(codelists.items())[0:10])
 
 # Set the "logical_definition" attributes of all Codelist objects
