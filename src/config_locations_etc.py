@@ -12,6 +12,11 @@ CODELIST_DEFINITIONS_MEDS = FROM_ORCHID_DIR + "logical_defns_meds.tsv"
 RSC_IMAGE_FILENAME = "repository_logo.png"
 SHARED_CSS_FILENAME = "shared.css"
 
+CODE_USAGE_DIR = ROOT_DIR + "open_source_code_usage/"
+MEDS_USAGE = CODE_USAGE_DIR + "EPD_counts_202011_and_202608"
+NON_MEDS_USAGE = CODE_USAGE_DIR + "SNOMED_code_usage_2011-2026.txt"
+
+
 AUTHORING=os.environ["AUTHORING"]+"/"
 PHENOTYPE_LIST = AUTHORING + "/phenotypes_to_publish.txt"
 SNOMED_RELEASE_IDENTIFIER_FILE = AUTHORING + "/snomed_release_identifier.txt"

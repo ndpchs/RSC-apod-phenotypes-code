@@ -8,7 +8,7 @@ from read_and_parse import (
     read_codelist_description_files,
     read_and_set_expansions,
     read_and_set_logical_definitions,
-    read_and_set_meds_logical_definitions
+    read_and_set_meds_logical_definitions,
 )
 from make_output import (
     make_clean_output_staging_root_dir,
@@ -23,12 +23,13 @@ from make_output import (
     create_codelist_download_files,
 )
 
+from code_usage import read_snomed_usage_files, calculate_codelist_code_usage
+
 from make_file_for_power_bi import make_file_for_power_bi
 from make_data_extraction_files import make_data_extraction_files
 
 from phenotype import Phenotype
 from codelist import Codelist
-
 
 # Get list of phenotypes to be published
 phenotypes_to_publish = read_phenotypes_to_publish(
@@ -84,14 +85,24 @@ for codelist_id in codelists_to_publish:
 for p_id, p in phenotypes.items():
     for codelist_id in p.codelists_mentioned:
         codelists[codelist_id].phenotypes_used_in.append(p_id)
-        codelists[codelist_id].tags+=p.tags
+        codelists[codelist_id].tags += p.tags
 
 # Make codelists tags lists unique and sorted
 for codelist in codelists.values():
-    codelist.tags=sorted(set(codelist.tags))
-    
+    codelist.tags = sorted(set(codelist.tags))
+
 # Set the "expansion" attributes of all Codelist objects
 read_and_set_expansions(codelists=codelists)
+
+# Creat code usage structure
+counts = read_snomed_usage_files()
+# print(list(counts.items())[0:10])
+usage_pc_by_codelist_dict = calculate_codelist_code_usage(
+    codelists=codelists, counts=counts
+)
+for codelist_id, codelist in codelists.items():
+    print(codelist.expansion)
+# print(list(codelists.items())[0:10])
 
 # Set the "logical_definition" attributes of all Codelist objects
 read_and_set_logical_definitions(codelists=codelists)
@@ -106,7 +117,11 @@ create_docs_output_files(phenotypes=phenotypes, codelists=codelists)
 create_phenotype_index_markdown_file(phenotypes=phenotypes, codelists=codelists)
 create_codelist_index_markdown_file(phenotypes=phenotypes, codelists=codelists)
 create_phenotype_output_description_files(phenotypes=phenotypes, codelists=codelists)
-create_codelist_output_combo_files(codelists=codelists, phenotypes=phenotypes, snomed_release_identifier=snomed_release_identifier)
+create_codelist_output_combo_files(
+    codelists=codelists,
+    phenotypes=phenotypes,
+    snomed_release_identifier=snomed_release_identifier,
+)
 create_codelist_download_files(codelists=codelists)
 make_file_for_power_bi(phenotypes=phenotypes)
 make_data_extraction_files(phenotypes=phenotypes, codelists=codelists)

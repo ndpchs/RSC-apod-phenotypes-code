@@ -188,6 +188,7 @@ def read_and_set_expansions(codelists=None):
                             "concept_id": concept_id,
                             "term": term,
                             "active_status": active_status,
+                            # "usage_pc" is calculated later
                         }
                     )
 
