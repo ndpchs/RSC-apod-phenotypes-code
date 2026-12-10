@@ -95,14 +95,16 @@ for codelist in codelists.values():
 read_and_set_expansions(codelists=codelists)
 
 # Creat code usage structure
-counts = read_snomed_usage_files()
-# print(list(counts.items())[0:10])
-usage_pc_by_codelist_dict = calculate_codelist_code_usage(
-    codelists=codelists, counts=counts
+# counts = read_snomed_usage_files(filenames_tuple=(NON_MEDS_USAGE, MEDS_USAGE))
+counts = read_snomed_usage_files(filenames_tuple=(NON_MEDS_USAGE, MEDS_USAGE))
+calculate_codelist_code_usage(
+    codelists=codelists, counts=counts, key='usage_pc'
 )
-# for codelist_id, codelist in codelists.items():
-    # print(codelist.expansion)
-# print(list(codelists.items())[0:10])
+counts = read_snomed_usage_files(filenames_tuple=(NON_MEDS_USAGE_HISTORIC, MEDS_USAGE_HISTORIC))
+calculate_codelist_code_usage(
+    codelists=codelists, counts=counts, key='usage_pc_historic'
+)
+
 
 # Set the "logical_definition" attributes of all Codelist objects
 read_and_set_logical_definitions(codelists=codelists)

@@ -229,6 +229,7 @@
                                     <th>Term</th>
                                     <th>Status</th>
                                     <th>Usage %</th>
+                                    <th>Usage (historic) %</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -245,6 +246,7 @@
                                         <td>{{ "EMIS concept" }}</td>
                                     {% endif %}
                                     <td>{{ item.get("usage_pc", "") if item.get("usage_pc") != -1 else "N/A" }}</td>
+                                    <td>{{ item.get("usage_pc_historic", "") if item.get("usage_pc_historic") != -1 else "N/A" }}</td>
                                 </tr>
                                 {%- endfor %}
                             
@@ -305,7 +307,9 @@
 
                 // Special configuration for expansion table with custom sort
                 if (table.id === 'expansion-table') {
+                    config.order = [[3, "desc"]]; // Sort by Usage % column (descending by default)
                     config.columns = [
+                        { orderSequence: ['asc', 'desc'] },
                         { orderSequence: ['asc', 'desc'] },
                         { orderSequence: ['asc', 'desc'] },
                         { orderSequence: ['asc', 'desc'] },
@@ -314,6 +318,10 @@
                     config.columnDefs = [
                         {
                             targets: 3, // Usage % column (4th column, 0-indexed)
+                            type: 'numeric-na-top'
+                        },
+                        {
+                            targets: 4, // Usage (historic) % column (5th column, 0-indexed)
                             type: 'numeric-na-top'
                         }
                     ];
