@@ -58,8 +58,6 @@ class Codelist:
             description=codelist_raw_description, header_text="Notes"
         ).strip()
 
-        if self.notes:
-            print(f"NOTES:{self.id}:{self.notes}")
 
 
         # tag_data = parse_description_for_section(
