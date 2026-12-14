@@ -9,6 +9,7 @@ from read_and_parse import (
     read_and_set_expansions,
     read_and_set_logical_definitions,
     read_and_set_meds_logical_definitions,
+    read_and_set_last_updated_dates,
 )
 from make_output import (
     make_clean_output_staging_root_dir,
@@ -109,6 +110,9 @@ calculate_codelist_code_usage(
 # Set the "logical_definition" attributes of all Codelist objects
 read_and_set_logical_definitions(codelists=codelists)
 read_and_set_meds_logical_definitions(codelists=codelists)
+
+# Set the "version" attribute of all Codelist objects
+read_and_set_last_updated_dates(codelists=codelists)
 
 # create output files
 make_clean_output_staging_root_dir()

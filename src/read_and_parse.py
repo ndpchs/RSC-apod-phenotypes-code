@@ -193,7 +193,8 @@ def read_and_set_expansions(codelists=None):
                             }
                         )
                     else:
-                        print(f"Skipping expansion entry in {expansions_filename}: {row}")
+                        # print(f"Skipping expansion entry in {expansions_filename}: {row}")
+                        pass #currently silently ignore codelist_ids that are not in codelists dictionary
 
 
 def read_and_set_logical_definitions(codelists=None):
@@ -204,9 +205,8 @@ def read_and_set_logical_definitions(codelists=None):
             if codelist_id != "RSC-C-----------": # ignores second line if is "------" style
                 operator = row["ECLElement"]
                 concept_id = row["ConceptID"]
-                version = row["LastUpdated"]
+                version = "old-method-disabled" # row["LastUpdated"]
                 term = row["TERM"]
-                # if codelist_id in codelists:
                 if codelist_id in codelists:
                     if operator == "AddSubtype":
                         clause_type = "includes_just_concept"
@@ -222,7 +222,9 @@ def read_and_set_logical_definitions(codelists=None):
                     if codelists[codelist_id].logical_definition_version is None:
                         codelists[codelist_id].logical_definition_version = version
                 else:
-                    print(f"Skipping log defn entry in {CODELIST_DEFINITIONS_NON_MEDS}: {row}")
+                    # print(f"Skipping log defn entry in {CODELIST_DEFINITIONS_NON_MEDS}: {row}")
+                    pass #currently silently ignore codelist_ids that are not in codelists dictionary
+
 
 def read_and_set_meds_logical_definitions(codelists=None):
     with open(CODELIST_DEFINITIONS_MEDS, newline="", encoding="utf-8-sig") as f:
@@ -236,9 +238,9 @@ def read_and_set_meds_logical_definitions(codelists=None):
                     row["DispensedDoseFormCategoryID"],
                 )
                 concept_id = row["IngredientConceptID"]
-                version=row["version"]
-                if version=="NULL":
-                    version="Initial version" # For meds, when a version has never been superseded there is no associated date
+                version="Old-method-disabled" # row["version"]
+                # if version=="NULL":
+                #     version="Initial version" # For meds, when a version has never been superseded there is no associated date
                 term = row["TERM"]
                 if codelist_id in codelists:
                     if (
@@ -255,5 +257,18 @@ def read_and_set_meds_logical_definitions(codelists=None):
                     if codelists[codelist_id].logical_definition_version is None:
                         codelists[codelist_id].logical_definition_version = version
                 else:
-                    print(f"Skipping log defn entry in {CODELIST_DEFINITIONS_MEDS}: {row}")
-            
+                    #print(f"Skipping log defn entry in {CODELIST_DEFINITIONS_MEDS}: {row}")
+                    pass #currently silently ignore codelist_ids that are not in codelists dictionary
+
+def read_and_set_last_updated_dates(codelists=None):
+    with open(CODELIST_DEFINITIONS_LAST_UPDATED_DATES, newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        for row in reader:
+            codelist_id = "RSC-C" + row["ConditionID"]
+            if codelist_id != "RSC-C-----------": # ignores second line if is "------" style
+                latest_updated_date = row["LatestUpdateDate"]
+                if codelist_id in codelists:
+                    codelists[codelist_id].logical_definition_version = latest_updated_date
+                else:
+                    # print(f"Skipping latest update date entry in {CODELIST_DEFINITIONS_LAST_UPDATED_DATES}: {row}")
+                    pass #currently silently ignore codelist_ids that are not in codelists dictionary

@@ -2,11 +2,14 @@ import os
 
 ROOT_DIR=os.environ["ROOT_DIR"]+"/"
 
-FROM_ORCHID_DIR = ROOT_DIR + "files_from_orchid/files_from_orchid_10sep26/files_from_orchid_10sep26/"
+#FROM_ORCHID_DIR = ROOT_DIR + "files_from_orchid/files_from_orchid_10sep26/files_from_orchid_10sep26/"
+FROM_ORCHID_DIR = ROOT_DIR + "files_from_orchid/codelists_18nov2027/codelists_18nov2027/"
 CODELIST_EXPANSIONS_NON_MEDS = FROM_ORCHID_DIR + "flat_lists_non_meds.tsv"
 CODELIST_EXPANSIONS_MEDS = FROM_ORCHID_DIR + "flat_lists_meds.tsv"
 CODELIST_DEFINITIONS_NON_MEDS = FROM_ORCHID_DIR + "logical_defns_non_meds.tsv"
 CODELIST_DEFINITIONS_MEDS = FROM_ORCHID_DIR + "logical_defns_meds.tsv"
+CODELIST_DEFINITIONS_LAST_UPDATED_DATES = FROM_ORCHID_DIR + "logical_defns_last_updated_dates.tsv"
+
 # RSC_IMAGE_FILENAME = "rsc_image.png"
 # RSC_IMAGE_FILENAME = "white_background_RSC_image.png"
 RSC_IMAGE_FILENAME = "repository_logo.png"
