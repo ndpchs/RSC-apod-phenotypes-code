@@ -84,6 +84,46 @@
     <script>
         $(document).ready(function () {
             var selectedTags = [];
+            const STORAGE_KEY_COLUMNS = 'codelist_column_visibility';
+            const STORAGE_KEY_TAGS = 'codelist_selected_tags';
+
+            // Load saved column visibility from localStorage
+            function loadColumnVisibility() {
+                const saved = localStorage.getItem(STORAGE_KEY_COLUMNS);
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+                // Default state: all visible except column 6 (Notes)
+                return {
+                    0: true,  // ID
+                    1: true,  // Title
+                    2: true,  // Brief Description
+                    3: true,  // Tags
+                    4: true,  // Phenotypes Used In
+                    5: true,  // Download Expansion
+                    6: false  // Notes
+                };
+            }
+
+            // Load saved tag selections from localStorage
+            function loadTagFilters() {
+                const saved = localStorage.getItem(STORAGE_KEY_TAGS);
+                return saved ? JSON.parse(saved) : [];
+            }
+
+            // Save column visibility to localStorage
+            function saveColumnVisibility() {
+                const state = {};
+                for (let i = 0; i < 7; i++) {
+                    state[i] = dataTable.column(i).visible();
+                }
+                localStorage.setItem(STORAGE_KEY_COLUMNS, JSON.stringify(state));
+            }
+
+            // Save tag selections to localStorage
+            function saveTagFilters() {
+                localStorage.setItem(STORAGE_KEY_TAGS, JSON.stringify(selectedTags));
+            }
 
             $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
                 if (settings.nTable.id !== 'codelists-table') {
@@ -103,6 +143,7 @@
                 return true;
             });
 
+            const columnVisibility = loadColumnVisibility();
             const dataTable = $('#codelists-table').DataTable({
                 pageLength: 50,
                 order: [[0, 'asc']],
@@ -117,14 +158,35 @@
                 ],
                 columnDefs: [
                     { targets: [4, 5], orderable: false },
-                    { targets: [6], visible: false }
+                    { targets: [6], visible: columnVisibility[6] }
                 ]
             });
+
+            // Apply saved column visibility to DataTable
+            for (let i = 0; i < 7; i++) {
+                dataTable.column(i).visible(columnVisibility[i], false);
+            }
+            dataTable.columns.adjust();
+
+            // Restore checkbox states for columns
+            for (let i = 0; i < 7; i++) {
+                $(`.column-toggle[value="${i}"]`).prop('checked', columnVisibility[i]);
+            }
+
+            // Load and restore tag filters
+            selectedTags = loadTagFilters();
+            selectedTags.forEach(function(tag) {
+                $(`#tag-${tag}`).prop('checked', true);
+            });
+            if (selectedTags.length > 0) {
+                dataTable.draw();
+            }
 
             $('.tag-checkbox').on('change', function() {
                 selectedTags = $('.tag-checkbox:checked').map(function() {
                     return $(this).val();
                 }).get();
+                saveTagFilters();
                 dataTable.draw();
             });
 
@@ -133,6 +195,7 @@
                 const columnIndex = parseInt($(this).val());
                 const column = dataTable.column(columnIndex);
                 column.visible(!column.visible());
+                saveColumnVisibility();
             });
         });
     </script>
