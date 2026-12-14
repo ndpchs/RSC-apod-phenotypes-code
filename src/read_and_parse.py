@@ -173,24 +173,27 @@ def read_and_set_expansions(codelists=None):
             reader = csv.DictReader(f, delimiter="\t")
             for row in reader:
                 codelist_id = "RSC-C" + row["ConditionID"]
-                concept_id = row["ConceptID"]
-                term = row["PreferredTerm"]
-                if (
-                    "active" in row.keys()
-                ):  # active_satatus current "0", "1" or "NULL"(meaning EMIS)
-                    active_status = row["active"]
-                else:
-                    active_status = row["ACTIVE"]
+                if codelist_id != "RSC-C-----------": # ignores second line if is "------" style
+                    concept_id = row["ConceptID"]
+                    term = row["PreferredTerm"]
+                    if (
+                        "active" in row.keys()
+                    ):  # active_satatus current "0", "1" or "NULL"(meaning EMIS)
+                        active_status = row["active"]
+                    else:
+                        active_status = row["ACTIVE"]
 
-                if codelist_id in codelists:
-                    codelists[codelist_id].expansion.append(
-                        {
-                            "concept_id": concept_id,
-                            "term": term,
-                            "active_status": active_status,
-                            # "usage_pc" is calculated later
-                        }
-                    )
+                    if codelist_id in codelists:
+                        codelists[codelist_id].expansion.append(
+                            {
+                                "concept_id": concept_id,
+                                "term": term,
+                                "active_status": active_status,
+                                # "usage_pc" is calculated later
+                            }
+                        )
+                    else:
+                        print(f"Skipping expansion entry in {expansions_filename}: {row}")
 
 
 def read_and_set_logical_definitions(codelists=None):
@@ -198,52 +201,59 @@ def read_and_set_logical_definitions(codelists=None):
         reader = csv.DictReader(f, delimiter="\t")
         for row in reader:
             codelist_id = "RSC-C" + row["ConditionID"]
-            operator = row["ECLElement"]
-            concept_id = row["ConceptID"]
-            version = row["LastUpdated"]
-            term = row["TERM"]
-            if codelist_id in codelists:
-                if operator == "AddSubtype":
-                    clause_type = "includes_just_concept"
-                elif operator == "AddSupertype":
-                    clause_type = "includes_plus_descs"
-                elif operator == "MinusSubtype":
-                    clause_type = "excludes_just_concept"
-                elif operator == "MinusSupertype":
-                    clause_type = "excludes_plus_descs"
-                codelists[codelist_id].logical_definition[clause_type].append(
-                    {"concept_id": concept_id, "term": term}
-                )
-                if codelists[codelist_id].logical_definition_version is None:
-                    codelists[codelist_id].logical_definition_version = version
-
+            if codelist_id != "RSC-C-----------": # ignores second line if is "------" style
+                operator = row["ECLElement"]
+                concept_id = row["ConceptID"]
+                version = row["LastUpdated"]
+                term = row["TERM"]
+                # if codelist_id in codelists:
+                if codelist_id in codelists:
+                    if operator == "AddSubtype":
+                        clause_type = "includes_just_concept"
+                    elif operator == "AddSupertype":
+                        clause_type = "includes_plus_descs"
+                    elif operator == "MinusSubtype":
+                        clause_type = "excludes_just_concept"
+                    elif operator == "MinusSupertype":
+                        clause_type = "excludes_plus_descs"
+                    codelists[codelist_id].logical_definition[clause_type].append(
+                        {"concept_id": concept_id, "term": term}
+                    )
+                    if codelists[codelist_id].logical_definition_version is None:
+                        codelists[codelist_id].logical_definition_version = version
+                else:
+                    print(f"Skipping log defn entry in {CODELIST_DEFINITIONS_NON_MEDS}: {row}")
 
 def read_and_set_meds_logical_definitions(codelists=None):
     with open(CODELIST_DEFINITIONS_MEDS, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f, delimiter="\t")
         for row in reader:
             codelist_id = "RSC-C" + row["ConditionID"]
-            details_tuple = (
-                row["AMPorVMP"],
-                row["CompoundPreparations"],
-                row["DispensedDoseFormCategoryID"],
-            )
-            concept_id = row["IngredientConceptID"]
-            version=row["version"]
-            if version=="NULL":
-                version="Initial version" # For meds, when a version has never been superseded there is no associated date
-            term = row["TERM"]
-            if codelist_id in codelists:
-                if (
-                    details_tuple
-                    not in codelists[codelist_id].logical_definition["meds"].keys()
-                ):
-                    print(
-                        f"WARNING Reading meds logical definitions: details tuple {details_tuple} not interpretable - ignoring row '{row}'"
-                    )
-                else:
-                    codelists[codelist_id].logical_definition["meds"][
+            if codelist_id != "RSC-C-----------": # ignores second line if is "------" style
+                details_tuple = (
+                    row["AMPorVMP"],
+                    row["CompoundPreparations"],
+                    row["DispensedDoseFormCategoryID"],
+                )
+                concept_id = row["IngredientConceptID"]
+                version=row["version"]
+                if version=="NULL":
+                    version="Initial version" # For meds, when a version has never been superseded there is no associated date
+                term = row["TERM"]
+                if codelist_id in codelists:
+                    if (
                         details_tuple
-                    ].append({"concept_id": concept_id, "term": term})
-                if codelists[codelist_id].logical_definition_version is None:
-                    codelists[codelist_id].logical_definition_version = version
+                        not in codelists[codelist_id].logical_definition["meds"].keys()
+                    ):
+                        print(
+                            f"WARNING Reading meds logical definitions: details tuple {details_tuple} not interpretable - ignoring row '{row}'"
+                        )
+                    else:
+                        codelists[codelist_id].logical_definition["meds"][
+                            details_tuple
+                        ].append({"concept_id": concept_id, "term": term})
+                    if codelists[codelist_id].logical_definition_version is None:
+                        codelists[codelist_id].logical_definition_version = version
+                else:
+                    print(f"Skipping log defn entry in {CODELIST_DEFINITIONS_MEDS}: {row}")
+            
