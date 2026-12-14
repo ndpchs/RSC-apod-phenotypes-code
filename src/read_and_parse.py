@@ -205,7 +205,6 @@ def read_and_set_logical_definitions(codelists=None):
             if codelist_id != "RSC-C-----------": # ignores second line if is "------" style
                 operator = row["ECLElement"]
                 concept_id = row["ConceptID"]
-                version = "old-method-disabled" # row["LastUpdated"]
                 term = row["TERM"]
                 if codelist_id in codelists:
                     if operator == "AddSubtype":
@@ -219,8 +218,6 @@ def read_and_set_logical_definitions(codelists=None):
                     codelists[codelist_id].logical_definition[clause_type].append(
                         {"concept_id": concept_id, "term": term}
                     )
-                    if codelists[codelist_id].logical_definition_version is None:
-                        codelists[codelist_id].logical_definition_version = version
                 else:
                     # print(f"Skipping log defn entry in {CODELIST_DEFINITIONS_NON_MEDS}: {row}")
                     pass #currently silently ignore codelist_ids that are not in codelists dictionary
@@ -238,9 +235,6 @@ def read_and_set_meds_logical_definitions(codelists=None):
                     row["DispensedDoseFormCategoryID"],
                 )
                 concept_id = row["IngredientConceptID"]
-                version="Old-method-disabled" # row["version"]
-                # if version=="NULL":
-                #     version="Initial version" # For meds, when a version has never been superseded there is no associated date
                 term = row["TERM"]
                 if codelist_id in codelists:
                     if (
@@ -254,8 +248,6 @@ def read_and_set_meds_logical_definitions(codelists=None):
                         codelists[codelist_id].logical_definition["meds"][
                             details_tuple
                         ].append({"concept_id": concept_id, "term": term})
-                    if codelists[codelist_id].logical_definition_version is None:
-                        codelists[codelist_id].logical_definition_version = version
                 else:
                     #print(f"Skipping log defn entry in {CODELIST_DEFINITIONS_MEDS}: {row}")
                     pass #currently silently ignore codelist_ids that are not in codelists dictionary
