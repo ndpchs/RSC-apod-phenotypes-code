@@ -32,11 +32,13 @@
             <label for="tag-filter" class="form-label"><strong>Filter by Tags:</strong></label>
             <div id="tag-filter" class="d-flex flex-wrap gap-2">
                 {%- for tag in phenotype_tags %}
-                <div class="form-check">
-                    <input class="form-check-input tag-checkbox" type="checkbox" id="tag-{{ tag }}" value="{{ tag }}">
-                    <label class="form-check-label" for="tag-{{ tag }}">
-                        {{ tag }}
-                    </label>
+                <div class="border border-secondary rounded px-2 py-1">
+                    <div class="form-check mb-0">
+                        <input class="form-check-input tag-checkbox" type="checkbox" id="tag-{{ tag }}" value="{{ tag }}">
+                        <label class="form-check-label" for="tag-{{ tag }}">
+                            {{ tag }}
+                        </label>
+                    </div>
                 </div>
                 {%- endfor %}
             </div>
