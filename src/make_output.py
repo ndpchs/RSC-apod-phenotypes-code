@@ -301,7 +301,7 @@ def create_phenotype_index_markdown_file(phenotypes=None, codelists=None):
             chl.append(hyperlink)
         codelist_hyperlinks[p_id] = ", ".join(chl)
         thl = []
-        for t in p.templates_mentioned:
+        for t in p.templates_used:
             rel_path_to_template_description = os.path.relpath(
                 phenotypes[t].description_fullpath, here
             )
@@ -449,13 +449,14 @@ def create_phenotype_output_description_files(phenotypes=None, codelists=None):
                 hyperlink = f"<a href='{rel_path_to_codelist_description}'>{c} ({codelists[c].title})</a>"
                 hyperlink = re.sub(r"\.md", ".html", hyperlink)
                 temp = re.sub(c, hyperlink, temp)
-            for t in p.templates_mentioned:
-                rel_path_to_template_description = os.path.relpath(
-                    phenotypes[t].description_fullpath, here
+            for ref_p in p.phenotypes_mentioned + p.templates_used: # over all referenced phenotypes
+                rel_path_to_ref_p_description = os.path.relpath(
+                    phenotypes[ref_p].description_fullpath, here
                 )
-                hyperlink = f"<a href='{rel_path_to_template_description}'>{t} ({phenotypes[t].title})</a>"
+                hyperlink = f"<a href='{rel_path_to_ref_p_description}'>{ref_p} ({phenotypes[ref_p].title})</a>"
                 hyperlink = re.sub(r"\.md", ".html", hyperlink)
-                temp = re.sub("T:" + t, hyperlink, temp)
+                temp = re.sub("T:" + ref_p, hyperlink, temp)
+                temp = re.sub("R:" + ref_p, hyperlink, temp)
             # temp = (parse_text_for_codelist_usage + temp).strip()[1:]  # strip trailing newlines
             modified_description.append(temp.rstrip())
         modified_description=remove_section_from_description(description=modified_description, header_text="data visualisation flavour")

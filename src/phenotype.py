@@ -1,4 +1,4 @@
-import re
+import re, sys
 
 from read_and_parse import (
     parse_description_for_title,
@@ -6,7 +6,7 @@ from read_and_parse import (
     parse_description_for_brief_description,
     parse_description_for_flavour,
     parse_text_for_codelist_usage,
-    parse_phenotype_description_for_template_phenotype_usage,
+    parse_phenotype_description_for_phenotypes_referenced,
     parse_phenotype_description_for_is_template_status,
 )
 
@@ -21,7 +21,8 @@ class Phenotype:
         "brief_description",
         "tags",
         "codelists_mentioned",
-        "templates_mentioned",
+        "phenotypes_mentioned", # this is ones that are not templates that uses
+        "templates_used",
         "is_template",
         "description_fullpath",
         "flavour",
@@ -53,7 +54,7 @@ class Phenotype:
             text=phenotype_raw_description
         )
 
-        self.templates_mentioned = parse_phenotype_description_for_template_phenotype_usage(
+        self.phenotypes_mentioned, self.templates_used = parse_phenotype_description_for_phenotypes_referenced(
             phenotype_description=phenotype_raw_description
         )
 

@@ -137,16 +137,19 @@ def parse_text_for_phenotype_usage(text=None):
     return list(set(phenotypes_mentioned))  # return deduplicated list
 
 
-def parse_phenotype_description_for_template_phenotype_usage(
+def parse_phenotype_description_for_phenotypes_referenced(
     phenotype_description=None,
 ):
     # find all occurrences of T:RSC-PH followed by pure digits
     # before returning the list, the "T:" part is stripped off
-    templates_mentioned = []
+    phenotypes_mentioned = []
+    templates_used = []
     for line in phenotype_description:
-        templates_mentioned += re.findall(r"\bT:RSC-PH\d+\b", line)
-    templates_mentioned_trimmed = [x[2:] for x in templates_mentioned]
-    return templates_mentioned_trimmed
+        phenotypes_mentioned += re.findall(r"\bR:RSC-PH\d+\b", line)
+        templates_used += re.findall(r"\bT:RSC-PH\d+\b", line)
+    phentotypes_mentioned_trimmed = [x[2:] for x in phenotypes_mentioned]
+    templates_used_trimmed = [x[2:] for x in templates_used]
+    return phentotypes_mentioned_trimmed, templates_used_trimmed
 
 
 def read_codelist_description_files(
