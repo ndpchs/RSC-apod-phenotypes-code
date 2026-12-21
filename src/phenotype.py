@@ -46,9 +46,10 @@ class Phenotype:
             description=phenotype_raw_description
         )
 
-        self.is_template = parse_phenotype_description_for_is_template_status(
-            phenotype_description=phenotype_raw_description
-        )
+        # self.is_template = parse_phenotype_description_for_is_template_status(
+        #     phenotype_description=phenotype_raw_description
+        # )
+        self.is_template = self.title.strip()[-3:]=='[T]'
 
         self.codelists_mentioned = parse_text_for_codelist_usage(
             text=phenotype_raw_description
