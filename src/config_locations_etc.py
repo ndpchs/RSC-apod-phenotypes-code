@@ -48,7 +48,7 @@ PHENOTYPE_TAGS_DICT = {
     "ARI":"Acute respiratory infections", 
     "acute":"Acute dieases",
     "chronic": "Chronic dieases",
-    "demog":"'Demographic' factors, in loose sense, including BMI etc",
+    "demog":"Demographic and other factors, including BMI, smoking status etc",
     "disease":"Both acute and chronic diseases",
     "meas":"Phenotypes associated with recording measurements",
     "meds":"Phenotypes associated with medications", 
