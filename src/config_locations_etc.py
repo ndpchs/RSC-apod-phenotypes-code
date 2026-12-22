@@ -15,6 +15,7 @@ CODELIST_DEFINITIONS_LAST_UPDATED_DATES = FROM_ORCHID_DIR + "logical_defns_last_
 RSC_IMAGE_FILENAME = "repository_logo.png"
 SHARED_CSS_FILENAME = "shared.css"
 
+# NB if update dates, make sure update help info
 CODE_USAGE_DIR = ROOT_DIR + "open_source_code_usage/"
 MEDS_USAGE = CODE_USAGE_DIR + "EPD_SNOMED_202608_counts.txt"
 MEDS_USAGE_HISTORIC = CODE_USAGE_DIR + "EPD_SNOMED_202011_and_202608_counts.txt"
