@@ -42,4 +42,15 @@ DATA_FOR_POWER_BI_DIR = os.environ["DATA_FOR_POWER_BI_DIR"]+"/"
 DATA_EXTRACTION_FILES_DIR = os.environ["DATA_EXTRACTION_FILES_DIR"]+"/"
 
 #CODELIST_TAGS = ["ARI","acute","chronic","dem","meds"]
-PHENOTYPE_TAGS = ["ARI", "acute", "chronic", "dem", "disease", "meas", "meds", "vacc", "VPD"]
+#PHENOTYPE_TAGS = ["ARI", "acute", "chronic", "demog", "disease", "meas", "meds", "vacc", "VPD"]
+PHENOTYPE_TAGS_DICT = {
+    "ARI":"Acute respiratory infections", 
+    "acute":"Acute dieases",
+    "chronic": "Chronic dieases",
+    "demog":"'Demographic' factors, in loose sense, including BMI etc",
+    "disease":"Both acute and chronic diseases",
+    "meas":"Phenotypes associated with recording measurements",
+    "meds":"Phenotypes associated with medications", 
+    "vacc":"Phenotypes associated with vaccines and vaccinations", 
+    "VPD": "Vaccine preventable diseases",
+}

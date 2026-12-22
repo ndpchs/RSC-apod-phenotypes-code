@@ -31,8 +31,8 @@
         <div class="mb-3">
             <label for="tag-filter" class="form-label"><strong>Filter by Tags:</strong></label>
             <div id="tag-filter" class="d-flex flex-wrap gap-2">
-                {%- for tag in phenotype_tags %}
-                <div class="border border-secondary rounded px-2 py-1">
+                {%- for tag, description in phenotype_tags.items() %}
+                <div class="border border-secondary rounded px-2 py-1" data-bs-toggle="tooltip" title="{{ description | e }}">
                     <div class="form-check mb-0">
                         <input class="form-check-input tag-checkbox" type="checkbox" id="tag-{{ tag }}" value="{{ tag }}">
                         <label class="form-check-label" for="tag-{{ tag }}">

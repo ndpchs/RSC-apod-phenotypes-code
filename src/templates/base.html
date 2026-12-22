@@ -41,6 +41,11 @@
     {% block content %}{% endblock %}
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('#tag-filter [data-bs-toggle="tooltip"]').forEach((element) => {
+            new bootstrap.Tooltip(element, { delay: { show: 150, hide: 0 } });
+        });
+    </script>
     {% block extra_scripts %}{% endblock %}
 </body>
 </html>

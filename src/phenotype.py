@@ -67,7 +67,7 @@ class Phenotype:
         self.tags = tag_data.split()
 
         for tag in self.tags:
-            if tag not in PHENOTYPE_TAGS:
+            if tag not in PHENOTYPE_TAGS_DICT:
                 print(f"Unknown tag '{tag}' in phenotype {self.id}")
                 sys.exit()
         # if self.tags:
